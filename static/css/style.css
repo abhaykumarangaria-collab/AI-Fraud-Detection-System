@@ -1,0 +1,104 @@
+
+body {
+    background: #0b1120;
+    color: #e5e7eb;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    background: #111827;
+    border-bottom: 1px solid #293449;
+}
+
+.navbar-brand {
+    color: #60a5fa !important;
+}
+
+.nav-link {
+    color: #cbd5e1 !important;
+}
+
+.hero {
+    padding: 25px 0;
+}
+
+.hero h1 {
+    font-size: 36px;
+    font-weight: 750;
+    margin-top: 12px;
+}
+
+.hero p, .muted {
+    color: #94a3b8;
+}
+
+.small-label {
+    color: #60a5fa;
+    letter-spacing: 2px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.panel, .metric-card {
+    background: #151f32;
+    border: 1px solid #28364c;
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.metric-card p {
+    color: #94a3b8;
+}
+
+.metric-card h2 {
+    font-weight: bold;
+}
+
+.form-control {
+    background: #0b1120;
+    color: white;
+    border: 1px solid #37465e;
+}
+
+.form-control:focus {
+    background: #0b1120;
+    color: white;
+    border-color: #3b82f6;
+    box-shadow: none;
+}
+
+.form-label {
+    color: #cbd5e1;
+    font-size: 13px;
+}
+
+.btn-primary {
+    background: #2563eb;
+    border: none;
+    padding: 12px;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.result-number {
+    font-size: 45px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 5px;
+    color: #94a3b8;
+}
+
+.table {
+    margin-top: 15px;
+}
+
+footer {
+    color: #64748b;
+    border-top: 1px solid #293449;
+}

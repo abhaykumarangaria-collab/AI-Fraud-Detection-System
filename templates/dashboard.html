@@ -1,0 +1,76 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | FraudGuard AI{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">Analytics Dashboard</h1>
+
+<div class="row g-3">
+
+    <div class="col-md-3">
+        <div class="metric-card">
+            <p>Total Transactions</p>
+            <h2>{{ metrics.total }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="metric-card">
+            <p>Fraud Detected</p>
+            <h2 class="text-danger">{{ metrics.fraud }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="metric-card">
+            <p>Legitimate</p>
+            <h2 class="text-success">{{ metrics.legitimate }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="metric-card">
+            <p>Fraud Rate</p>
+            <h2>{{ metrics.fraud_rate }}%</h2>
+        </div>
+    </div>
+
+</div>
+
+<div class="panel mt-4">
+    <h4>Recent Transactions</h4>
+
+    <div class="table-responsive">
+        <table class="table table-dark table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Amount</th>
+                    <th>Probability</th>
+                    <th>Prediction</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in recent %}
+                <tr>
+                    <td>{{ item.id }}</td>
+                    <td>{{ item.amount }}</td>
+                    <td>{{ item.probability }}%</td>
+                    <td>{{ item.prediction }}</td>
+                    <td>{{ item.created_at }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5">No transactions yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

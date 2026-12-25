@@ -1,0 +1,148 @@
+
+{% extends "base.html" %}
+
+{% block title %}Fraud Detection | FraudGuard AI{% endblock %}
+
+{% block content %}
+
+<div class="hero mb-4">
+    <span class="small-label">AI-POWERED FINANCIAL SECURITY</span>
+    <h1>Fraud Detection System</h1>
+    <p>
+        Analyze transactions using machine learning
+        and identify suspicious financial activity.
+    </p>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-lg-8">
+        <div class="panel">
+
+            <h4>Analyze a transaction</h4>
+            <p class="muted">
+                Enter all 30 numerical model features.
+                Use a real dataset row for meaningful predictions.
+            </p>
+
+            <form action="/predict" method="POST">
+
+                <div class="row g-3">
+
+                    {% for feature in [
+                        "Time",
+                        "V1", "V2", "V3", "V4",
+                        "V5", "V6", "V7", "V8",
+                        "V9", "V10", "V11", "V12",
+                        "V13", "V14", "V15", "V16",
+                        "V17", "V18", "V19", "V20",
+                        "V21", "V22", "V23", "V24",
+                        "V25", "V26", "V27", "V28",
+                        "Amount"
+                    ] %}
+
+                    <div class="col-md-4">
+                        <label class="form-label">
+                            {{ feature }}
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="number"
+                            step="any"
+                            name="{{ feature }}"
+                            value="{{ transaction[feature] if transaction else '0' }}"
+                            required>
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <button class="btn btn-primary w-100 mt-4">
+                    Analyze Transaction
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="panel">
+
+            <h4>Prediction Result</h4>
+
+            {% if result %}
+
+                <h2 class="
+                    {% if result.prediction == 'Fraudulent' %}
+                        text-danger
+                    {% else %}
+                        text-success
+                    {% endif %}
+                ">
+                    {{ result.prediction }}
+                </h2>
+
+                <div class="result-number">
+                    {{ result.probability }}%
+                </div>
+
+                <p class="muted">
+                    Predicted fraud probability
+                </p>
+
+                <hr>
+
+                <p>
+                    Risk score:
+                    <strong>{{ result.risk_score }}/100</strong>
+                </p>
+
+                <p class="muted">
+                    The prediction is based on the
+                    trained model's decision threshold.
+                </p>
+
+            {% else %}
+
+                <div class="empty-state">
+                    <div style="font-size:40px">🔍</div>
+                    <p>Your prediction will appear here.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <div class="panel mt-4">
+            <h4>Batch Analysis</h4>
+
+            <p class="muted">
+                Upload a CSV with all 30 feature columns.
+            </p>
+
+            <form action="/upload"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <input type="file"
+                       name="file"
+                       accept=".csv"
+                       class="form-control"
+                       required>
+
+                <button class="btn btn-outline-light w-100 mt-3">
+                    Analyze CSV
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
